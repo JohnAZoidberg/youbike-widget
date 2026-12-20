@@ -53,7 +53,6 @@ internal fun StationMap(stations: List<StationWithDistance>, dark: Boolean, upda
                 context,
                 stations,
                 dark,
-                legend,
                 (size.width.value - 24).coerceAtLeast(140f),
                 (size.height.value - 42).coerceAtLeast(88f)
             )
@@ -82,7 +81,6 @@ private suspend fun drawMap(
     context: Context,
     stations: List<StationWithDistance>,
     dark: Boolean,
-    legend: String,
     width: Float,
     height: Float
 ): Bitmap {
@@ -107,10 +105,14 @@ private suspend fun drawMap(
     }
     val credit = "© OpenStreetMap contributors"
     caption(credit, width - paint.measureText(credit) - 5, height - 4)
-    val heading = if (complete) legend else context.getString(R.string.map_unavailable)
-    paint.textSize = minOf(10f, 10f * (width - 12) / paint.measureText(heading))
-    caption(heading, 5f, 12f)
-    val reserved = paint.measureText(heading) + 20
+    val reserved = if (complete) {
+        0f
+    } else {
+        val warning = context.getString(R.string.map_unavailable)
+        paint.textSize = minOf(10f, 10f * (width - 12) / paint.measureText(warning))
+        caption(warning, 5f, 12f)
+        paint.measureText(warning) + 20
+    }
 
     paint.textAlign = Paint.Align.CENTER
     paint.isFakeBoldText = true
