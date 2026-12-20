@@ -4,9 +4,46 @@
     <path android:strokeColor="#C7DCE3" android:strokeWidth="4"
         android:pathData="M0,65L96,65 158,90 300,90 M0,122L300,122 M95,0V180 M176,0V90L203,123V180 M28,0V180 M0,40L300,40 M232,0L232,180 M0,158L300,158 M60,0V180 M134,0V180 M0,93L85,93 M268,0V180" />
     <path android:fillColor="#2267EC" android:pathData="M144,90a6,6 0,1 0,12 0a6,6 0,1 0,-12 0" />
-    <path android:fillColor="#007660"
-        android:pathData="M81,65a14,14 0,1 0,28 0a14,14 0,1 0,-28 0 M189,123a14,14 0,1 0,28 0a14,14 0,1 0,-28 0" />
-    <path android:fillColor="#A45207" android:pathData="M162,41a14,14 0,1 0,28 0a14,14 0,1 0,-28 0" />
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="2"
-        android:pathData="M86,62l3,-3v12 M94,62q0,-4 4,-3q5,1 2,5l-6,7h8 M199,117h8l-6,13 M172,37q0,-4 4,-3q5,1 2,5l-6,7h8" />
+    <group android:translateX="95" android:translateY="36">
+        <path android:fillColor="#007660" android:pathData="M-1,-16h-14q-4,0 -4,4v24q0,4 4,4h14Z" />
+        <path android:fillColor="#A45207" android:pathData="M1,-16h14q4,0 4,4v24q0,4 -4,4h-14Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M-12,-3v-9h3a2.5,2.5 0,1 1,0 5h-3" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="1"
+            android:pathData="M2.5,-6a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0 M12,-6a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0 M5,-6L8,-10H13L10,-6Z M10,-6L7,-12 M6,-12H9 M14.5,-6L12.5,-13H15" />
+        <group android:translateX="-10">
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M-3,2h6l-4,9" />
+        </group>
+        <group android:translateX="10">
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M-3,4q0,-3 4,-2q4,1 0,5l-4,4h7" />
+        </group>
+    </group>
+    <group android:translateX="203" android:translateY="152">
+        <path android:fillColor="#007660" android:pathData="M-1,-16h-14q-4,0 -4,4v24q0,4 4,4h14Z" />
+        <path android:fillColor="#007660" android:pathData="M1,-16h14q4,0 4,4v24q0,4 -4,4h-14Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M-12,-3v-9h3a2.5,2.5 0,1 1,0 5h-3" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="1"
+            android:pathData="M2.5,-6a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0 M12,-6a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0 M5,-6L8,-10H13L10,-6Z M10,-6L7,-12 M6,-12H9 M14.5,-6L12.5,-13H15" />
+        <group android:translateX="-10">
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M2,11v-9l-6,6h8" />
+        </group>
+        <group android:translateX="10">
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M-3,2h6l-4,9" />
+        </group>
+    </group>
+    <group android:translateX="176" android:translateY="70">
+        <path android:fillColor="#007660" android:pathData="M-1,-16h-14q-4,0 -4,4v24q0,4 4,4h14Z" />
+        <path android:fillColor="#007660" android:pathData="M1,-16h14q4,0 4,4v24q0,4 -4,4h-14Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M-12,-3v-9h3a2.5,2.5 0,1 1,0 5h-3" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="1"
+            android:pathData="M2.5,-6a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0 M12,-6a2.5,2.5 0,1 0,5 0a2.5,2.5 0,1 0,-5 0 M5,-6L8,-10H13L10,-6Z M10,-6L7,-12 M6,-12H9 M14.5,-6L12.5,-13H15" />
+        <group android:translateX="-10">
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M-3,2h6l-4,9" />
+        </group>
+        <group android:translateX="10">
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:pathData="M2,11v-9l-6,6h8" />
+        </group>
+    </group>
+    <path android:strokeColor="#172536" android:strokeWidth="2" android:pathData="M95,53V65 M203,135V123 M176,53V41" />
+    <path android:fillColor="#172536" android:strokeColor="#FFFFFF" android:strokeWidth="1.5"
+        android:pathData="M91,65a4,4 0,1 0,8 0a4,4 0,1 0,-8 0 M199,123a4,4 0,1 0,8 0a4,4 0,1 0,-8 0 M172,41a4,4 0,1 0,8 0a4,4 0,1 0,-8 0" />
 </vector>

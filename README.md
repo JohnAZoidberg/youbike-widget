@@ -38,7 +38,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 Long-press the home screen, open **Widgets**, and find **YouBike Widget**. Add either view or place both side by side.
 
 - **YouBike Stations** shows a table of nearby and favorite stations.
-- **YouBike Map** shows nearby stations on a north-up street map. Allow location access for this view. The blue dot marks your position. Numbers show available bikes. In crowded areas the closest marker takes priority. Tap the map to refresh.
+- **YouBike Map** shows nearby stations on a north-up street map. Allow location access for this view. The blue dot marks your position. Each dark dot marks a station and connects to its count box. Each marker shows empty docks under P on the left and available bikes under the bicycle on the right. Each count is red for zero, amber for 1–3, and green for 4 or more. In crowded areas the closest marker takes priority. Tap the map to refresh.
 
 The map widget downloads visible tiles from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors). Tile requests reveal the approximate area to the tile server. The app caches up to 32 MiB of tiles and needs no API key. If tiles are missing, station counts remain visible. Using only the table makes no tile requests.
 
