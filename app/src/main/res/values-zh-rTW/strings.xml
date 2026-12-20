@@ -32,4 +32,8 @@
     <string name="theme_system">系統</string>
     <string name="theme_light">淺色</string>
     <string name="theme_dark">深色</string>
+    <string name="map_name">YouBike 地圖</string>
+    <string name="map_description">在街道地圖上顯示附近站點及可借車輛</string>
+    <string name="map_legend">可借車輛 · 藍點為你的位置</string>
+    <string name="map_unavailable">無法載入街道地圖，輕觸重試</string>
 </resources>

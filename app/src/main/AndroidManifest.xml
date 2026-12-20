@@ -27,6 +27,7 @@
 
         <receiver
             android:name=".widget.YouBikeWidgetReceiver"
+            android:label="@string/widget_name"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -34,6 +35,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/youbike_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.YouBikeMapReceiver"
+            android:label="@string/map_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/youbike_map_info" />
         </receiver>
 
         <service

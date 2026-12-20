@@ -68,6 +68,9 @@ dependencies {
     // Location
     implementation("com.google.android.gms:play-services-location:21.3.0")
 
+    // Separate HTTP cache for street map tiles
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+
     // Ktor HTTP Client
     implementation("io.ktor:ktor-client-android:3.0.2")
     implementation("io.ktor:ktor-client-content-negotiation:3.0.2")

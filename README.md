@@ -6,7 +6,7 @@ An Android widget that displays real-time YouBike station availability in Taipei
 
 ## Features
 
-- Shows **2 nearest stations** based on your location
+- Shows **up to 25 nearby stations** based on your location
 - Displays up to **3 favorite stations** (configurable)
 - Table format showing:
   - Station name (Chinese)
@@ -15,7 +15,7 @@ An Android widget that displays real-time YouBike station availability in Taipei
   - Available bikes (for renting)
 - Color-coded availability (green/yellow/red)
 - Dark mode support
-- Updates every 10 minutes in the background
+- Updates every 15 minutes in the background
 - Timestamp showing data freshness
 
 ## Requirements
@@ -35,7 +35,12 @@ build-apk assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Then add the widget: long-press home screen → Widgets → **YouBike 站點**
+Long-press the home screen, open **Widgets**, and find **YouBike Widget**. Add either view or place both side by side.
+
+- **YouBike Stations** shows a table of nearby and favorite stations.
+- **YouBike Map** shows nearby stations on a north-up street map. Allow location access for this view. The blue dot marks your position. Numbers show available bikes. In crowded areas the closest marker takes priority. Tap the map to refresh.
+
+The map widget downloads visible tiles from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors). Tile requests reveal the approximate area to the tile server. The app caches up to 32 MiB of tiles and needs no API key. If tiles are missing, station counts remain visible. Using only the table makes no tile requests.
 
 ## Building
 

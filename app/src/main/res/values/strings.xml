@@ -32,4 +32,8 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="map_name">YouBike Map</string>
+    <string name="map_description">Nearby bikes on a street map</string>
+    <string name="map_legend">Bikes · Blue dot = you</string>
+    <string name="map_unavailable">Map incomplete · Tap to retry</string>
 </resources>

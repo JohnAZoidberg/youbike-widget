@@ -28,6 +28,7 @@ import me.danielschaefer.android.youbike.R
 import me.danielschaefer.android.youbike.data.StationSource
 import me.danielschaefer.android.youbike.data.YouBikeRepository
 import me.danielschaefer.android.youbike.widget.WidgetData
+import me.danielschaefer.android.youbike.widget.YouBikeMapWidget
 import me.danielschaefer.android.youbike.widget.YouBikeWidget
 import me.danielschaefer.android.youbike.widget.YouBikeWidgetDataStore
 
@@ -206,9 +207,10 @@ class WidgetUpdateWorker(
         // Widgets observe the data store, but update() is still needed to start a
         // session when none is running.
         val manager = GlanceAppWidgetManager(context)
-        val widget = YouBikeWidget()
-        manager.getGlanceIds(YouBikeWidget::class.java).forEach { glanceId ->
-            widget.update(context, glanceId)
+        for (widget in listOf(YouBikeWidget(), YouBikeMapWidget())) {
+            manager.getGlanceIds(widget.javaClass).forEach { glanceId ->
+                widget.update(context, glanceId)
+            }
         }
     }
 

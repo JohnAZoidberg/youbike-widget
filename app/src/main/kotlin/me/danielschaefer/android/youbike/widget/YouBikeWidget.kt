@@ -62,7 +62,7 @@ private val STALE_AFTER_MILLIS = TimeUnit.MINUTES.toMillis(30)
 
 private fun colorProvider(color: Color) = ColorProvider(color, color)
 
-class YouBikeWidget : GlanceAppWidget() {
+open class YouBikeWidget(private val showMap: Boolean = false) : GlanceAppWidget() {
 
     // Use Exact mode - renders for exact sizes provided by launcher
     override val sizeMode = SizeMode.Exact
@@ -119,7 +119,23 @@ class YouBikeWidget : GlanceAppWidget() {
                         formatDistance(Config.MAX_NEAREST_DISTANCE_METERS)
                     )
 
-                    if (hasStationData) {
+                    if (showMap) {
+                        val nearby = (data.nearestStations + data.favoriteStations)
+                            .filter { data.hasLocation && it.distanceMeters in 0..Config.MAX_NEAREST_DISTANCE_METERS }
+                            .sortedBy { it.distanceMeters }
+                        Box(GlanceModifier.fillMaxWidth().defaultWeight(), contentAlignment = Alignment.Center) {
+                            if (nearby.isEmpty()) {
+                                val notice = if (data.hasLocation) {
+                                    nothingNearbyText
+                                } else {
+                                    context.getString(R.string.location_unavailable)
+                                }
+                                NoticeRow(notice, isDark)
+                            } else {
+                                StationMap(nearby, isDark, data.lastUpdated)
+                            }
+                        }
+                    } else if (hasStationData) {
                         HeaderRow(context, isDark)
 
                         // Combine all stations and sort by distance
@@ -160,7 +176,7 @@ class YouBikeWidget : GlanceAppWidget() {
                     }
 
                     // Always show the footer when something is wrong, even on compact widgets
-                    if (!isCompact || isStale || data.error != null) {
+                    if (showMap || !isCompact || isStale || data.error != null) {
                         val timestamp = dataMillis?.let { formatTimestamp(it) } ?: data.lastUpdated
                         FooterRow(context, timestamp, data.error, isStale, isDark)
                     }
