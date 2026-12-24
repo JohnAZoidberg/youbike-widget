@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
-        <!-- Debug-only test hook: adb shell am broadcast -a me.danielschaefer.android.youbike.DEBUG_REFRESH -p me.danielschaefer.android.youbike -->
+        <!-- Debug-only test hook: adb shell am broadcast -a me.danielschaefer.android.youbike.DEBUG_REFRESH -p me.danielschaefer.android.youbike.debug -->
         <receiver
             android:name=".DebugRefreshReceiver"
             android:exported="true"

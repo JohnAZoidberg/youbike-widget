@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">YouBike 小工具 Dev</string>
+    <string name="widget_name">YouBike 站點 Dev</string>
+    <string name="map_name">YouBike 地圖 Dev</string>
+</resources>

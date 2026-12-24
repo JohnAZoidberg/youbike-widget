@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">YouBike Widget Dev</string>
+    <string name="widget_name">YouBike Stations Dev</string>
+    <string name="map_name">YouBike Map Dev</string>
+</resources>

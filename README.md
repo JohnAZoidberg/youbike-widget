@@ -4,6 +4,43 @@ An Android widget that displays real-time YouBike station availability in Taipei
 
 ![Screenshot](screenshot.png)
 
+## Obtainium and signed releases
+
+For phone updates, add https://github.com/JohnAZoidberg/youbike-widget
+to Obtainium once the first signed release is published. Install `youbike-widget.apk`
+through Obtainium and approve update prompts as needed. The release ID is
+`me.danielschaefer.android.youbike`. An older debug APK using that ID may need to be
+uninstalled if its signature differs. Uninstalling deletes local app data.
+After switching, add your widgets again and grant location access.
+
+Debug builds have a Dev label and use `me.danielschaefer.android.youbike.debug`.
+They can coexist with the release. For local testing, build with
+`./gradlew :app:assembleDebug`, then run
+`adb -s emulator-5554 install -r app/build/outputs/apk/debug/app-debug.apk` with your emulator serial.
+
+### Publishing
+
+After testing and pushing the intended commit, publish a new increasing
+`vMAJOR.MINOR.PATCH` tag, for example `git tag v1.0.1` then
+`git push origin v1.0.1` if that version is unused and higher than prior releases.
+GitHub Actions runs the release unit test task, builds, signs and verifies
+the APK, then creates the release. The tag without v sets `releaseVersion`.
+The version code is major × 1,000,000 + minor × 1,000 + patch + 1.
+Use decimal components without leading zeros, major up to 2099 and
+minor and patch up to 999.
+
+The release uses Blading Tag’s shared single-key PKCS12 file
+`~/blading-tag.p12`. Keep secure backups of the original file and password.
+Each repository has separate Actions secrets. Anyone able to change a
+signing workflow could compromise every app using this key. Restrict tag
+and workflow access to trusted maintainers. To restore missing secrets
+from the original key, enter the password only at the hidden prompt.
+
+```bash
+base64 -w0 ~/blading-tag.p12 | gh secret set ANDROID_KEYSTORE_BASE64 -R JohnAZoidberg/youbike-widget
+gh secret set ANDROID_KEYSTORE_PASSWORD -R JohnAZoidberg/youbike-widget
+```
+
 ## Features
 
 - Shows **up to 25 nearby stations** based on your location
@@ -61,7 +98,7 @@ The APK will be at `app/build/outputs/apk/debug/app-debug.apk`.
 
 ### Using GitHub Actions
 
-Push to the `main` branch or create a tag starting with `v` (e.g., `v1.0.0`) to trigger a build. APKs are available as workflow artifacts.
+Main builds provide debug and unsigned release artifacts. Use signed GitHub Releases for phone updates.
 
 ### Standard Android Build
 
@@ -132,7 +169,7 @@ nix develop --command adb install -r app/build/outputs/apk/debug/app-debug.apk
 Debug builds include a receiver that triggers a widget update from adb (works while the phone is locked):
 
 ```bash
-adb shell am broadcast -a me.danielschaefer.android.youbike.DEBUG_REFRESH -p me.danielschaefer.android.youbike
+adb shell am broadcast -a me.danielschaefer.android.youbike.DEBUG_REFRESH -p me.danielschaefer.android.youbike.debug
 adb logcat -s YouBikeWorker YouBikeWidget
 ```
 
